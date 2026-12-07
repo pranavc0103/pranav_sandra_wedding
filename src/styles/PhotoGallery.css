@@ -1,0 +1,442 @@
+/* ============================================================================
+   PhotoGallery.css — Asymmetric Editorial Staggered Photo Wall
+   Pranav & Sandra Wedding Website
+   ============================================================================ */
+
+.gallery {
+  background: linear-gradient(180deg, var(--color-ivory) 0%, var(--color-cream) 45%, var(--color-ivory) 100%);
+  padding: clamp(3rem, 7vw, 6rem) 0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle warm ambient glow in background */
+.gallery::before {
+  content: '';
+  position: absolute;
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(90vw, 1100px);
+  height: 700px;
+  background: radial-gradient(circle, rgba(212, 175, 110, 0.08) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.gallery__container {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 3vw, 2.5rem);
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Section Heading ──────────────────────────────────────────────────────── */
+.gallery__heading {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto clamp(2.5rem, 5vw, 4rem);
+}
+
+.gallery__eyebrow {
+  display: block;
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  font-weight: 700;
+  margin-bottom: var(--space-xs);
+}
+
+.gallery__title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.3rem, 5.5vw, 3.6rem);
+  color: var(--color-burgundy);
+  font-weight: 400;
+  line-height: 1.15;
+  margin-bottom: 0.4rem;
+}
+
+.gallery__subtitle {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+  color: var(--color-warm-gray);
+  line-height: 1.6;
+  margin: 0 auto 0.75rem;
+  max-width: 600px;
+}
+
+.gallery__ornament {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ── Asymmetric Editorial Grid ────────────────────────────────────────────── */
+/* Uses standard row-flow (NO dense packing) to allow natural vacant spaces */
+.gallery__editorial-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-flow: row;
+  align-items: center;
+  gap: clamp(1.2rem, 2.2vw, 2rem);
+  width: 100%;
+}
+
+/* ── Photo Sizing Proportions ─────────────────────────────────────────────── */
+
+/* 1. Tall Vertical Portrait (Aspect ~9:14) — Prominent vertical frame */
+.gallery-card--portrait-tall {
+  grid-column: span 1;
+  aspect-ratio: 9 / 14;
+  width: 100%;
+}
+
+/* 2. Classic Vertical Portrait (Aspect ~3:4) */
+.gallery-card--portrait {
+  grid-column: span 1;
+  aspect-ratio: 3 / 4;
+  width: 100%;
+}
+
+/* 3. Horizontal Landscape (Aspect ~16:10) — Spans 2 columns on desktop */
+.gallery-card--landscape {
+  grid-column: span 2;
+  aspect-ratio: 16 / 10;
+  width: 100%;
+}
+
+/* 4. REALLY SMALL Accent Frame (Aspect ~1:1) — Compact with empty breathing room */
+.gallery-card--small {
+  grid-column: span 1;
+  aspect-ratio: 1 / 1;
+  width: clamp(130px, 75%, 200px);
+  margin: 0 auto;
+}
+
+/* ── Staggered Offsets & Alignment Breaks ──────────────────────────────────── */
+
+/* Pushed down vertically so adjacent cards never line up */
+.gallery-card--offset-down {
+  margin-top: clamp(1.5rem, 3.5vw, 3.5rem);
+}
+
+/* Pulled slightly up */
+.gallery-card--offset-up {
+  margin-top: clamp(-1rem, -2vw, -2.5rem);
+  margin-bottom: clamp(1rem, 2vw, 2.5rem);
+}
+
+/* Shifted right within its column space */
+.gallery-card--offset-right {
+  margin-left: auto;
+  margin-right: 0;
+  width: 86%;
+}
+
+/* Shifted left within its column space */
+.gallery-card--offset-left {
+  margin-right: auto;
+  margin-left: 0;
+  width: 86%;
+}
+
+/* Centered with vacant margins on both sides */
+.gallery-card--offset-center {
+  margin-left: auto;
+  margin-right: auto;
+  width: 80%;
+}
+
+/* ── Intentional Vacant Breathing Spaces ───────────────────────────────────── */
+.gallery__breathing-space {
+  grid-column: span 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.5rem;
+  pointer-events: none;
+  user-select: none;
+  min-height: 140px;
+}
+
+.gallery__breathing-space--quote {
+  gap: 0.4rem;
+}
+
+.gallery__breathing-monogram {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.8rem;
+  color: var(--color-burgundy-light);
+  letter-spacing: 0.15em;
+  opacity: 0.6;
+}
+
+.gallery__breathing-text {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.88rem;
+  color: var(--color-warm-gray);
+  letter-spacing: 0.05em;
+  opacity: 0.7;
+}
+
+.gallery__breathing-space--flourish {
+  opacity: 0.5;
+}
+
+/* ── Individual Photo Card (Fine Art Editorial Look) ───────────────────────── */
+.gallery-card {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  background-color: var(--color-cream-dark);
+  box-shadow: 0 4px 16px rgba(44, 44, 44, 0.07),
+              0 1px 3px rgba(44, 44, 44, 0.04);
+  border: 1px solid rgba(184, 150, 62, 0.18);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.45s ease;
+  outline: none;
+}
+
+.gallery-card:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 18px 36px rgba(114, 47, 55, 0.18),
+              0 0 0 1px rgba(184, 150, 62, 0.45);
+  z-index: 3;
+}
+
+.gallery-card:focus-visible {
+  box-shadow: 0 0 0 3px var(--color-burgundy),
+              0 12px 28px rgba(114, 47, 55, 0.25);
+  z-index: 3;
+}
+
+.gallery-card__frame {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.gallery-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.gallery-card:hover .gallery-card__img {
+  transform: scale(1.045);
+}
+
+/* Fine-art warm vignette on hover */
+.gallery-card__frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, transparent 65%, rgba(20, 16, 16, 0.18) 100%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.gallery-card:hover .gallery-card__frame::after {
+  opacity: 1;
+}
+
+/* ── Empty State ──────────────────────────────────────────────────────────── */
+.gallery__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2xl) var(--space-lg);
+  gap: var(--space-md);
+  text-align: center;
+  border: 1.5px dashed rgba(184, 150, 62, 0.35);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(6px);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.gallery__empty-icon {
+  font-size: 2.8rem;
+  opacity: 0.4;
+}
+
+.gallery__empty-title {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: var(--text-2xl);
+  color: var(--color-burgundy);
+}
+
+.gallery__empty-text {
+  font-size: var(--text-sm);
+  color: var(--color-warm-gray);
+  line-height: 1.7;
+}
+
+/* ── RESPONSIVE DESIGN (Flawless on Mobile, Tablet & Desktop) ─────────────── */
+
+/* ── 1. Tablet Landscape & Medium Desktops (3 columns) ────────────────────── */
+@media (max-width: 1080px) and (min-width: 769px) {
+  .gallery__editorial-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+
+  .gallery-card--portrait-tall {
+    aspect-ratio: 9 / 13;
+  }
+
+  .gallery-card--landscape {
+    grid-column: span 2;
+    aspect-ratio: 16 / 10;
+  }
+
+  .gallery-card--small {
+    width: 80%;
+  }
+
+  .gallery__breathing-space--quote {
+    grid-column: span 1;
+  }
+}
+
+/* ── 2. Mobile & Tablets Portrait (2 Cascading Columns) ───────────────────── */
+@media (max-width: 768px) {
+  .gallery {
+    padding: clamp(2.5rem, 6vw, 4rem) 0;
+  }
+
+  .gallery__container {
+    padding: 0 1rem;
+  }
+
+  .gallery__editorial-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(0.75rem, 2.5vw, 1.15rem);
+    align-items: start; /* Allows columns to flow naturally with different heights */
+  }
+
+  /* Natural Portrait Sizing on Mobile */
+  .gallery-card--portrait-tall {
+    grid-column: span 1;
+    aspect-ratio: 9 / 14;
+    width: 100%;
+  }
+
+  .gallery-card--portrait {
+    grid-column: span 1;
+    aspect-ratio: 3 / 4;
+    width: 100%;
+  }
+
+  /* Cinematic full-width landscape moment on phones */
+  .gallery-card--landscape {
+    grid-column: span 2;
+    aspect-ratio: 16 / 10;
+    width: 100%;
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  /* Compact delicate small photo on mobile */
+  .gallery-card--small {
+    grid-column: span 1;
+    width: 74%;
+    margin: 0.5rem auto;
+    aspect-ratio: 1 / 1;
+  }
+
+  /* Keep full column width on mobile for regular portraits with horizontal offsets */
+  .gallery-card--portrait.gallery-card--offset-left,
+  .gallery-card--portrait.gallery-card--offset-right,
+  .gallery-card--portrait.gallery-card--offset-center,
+  .gallery-card--portrait-tall.gallery-card--offset-left,
+  .gallery-card--portrait-tall.gallery-card--offset-right,
+  .gallery-card--portrait-tall.gallery-card--offset-center {
+    width: 100%;
+  }
+
+  /* Mobile Staggered Rhythm:
+     Offset alternate cards so left and right columns cascade at uneven heights */
+  .gallery-card:nth-child(even):not(.gallery-card--landscape) {
+    margin-top: clamp(0.85rem, 2.5vw, 1.6rem);
+  }
+
+  .gallery-card--offset-down {
+    margin-top: clamp(1rem, 2vw, 1.75rem);
+  }
+
+  .gallery-card--offset-up {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+  }
+
+  /* Mobile Breathing Spaces */
+  .gallery__breathing-space {
+    grid-column: span 1;
+    align-self: center;
+    min-height: 110px;
+    padding: 0.75rem;
+  }
+
+  .gallery__breathing-monogram {
+    font-size: 1.4rem;
+  }
+
+  .gallery__breathing-text {
+    font-size: 0.8rem;
+  }
+}
+
+/* ── 3. Extra Small Phones (< 400px) ──────────────────────────────────────── */
+@media (max-width: 400px) {
+  .gallery__container {
+    padding: 0 0.65rem;
+  }
+
+  .gallery__editorial-grid {
+    gap: 0.6rem;
+  }
+
+  .gallery-card {
+    border-radius: 6px;
+  }
+
+  .gallery-card--small {
+    width: 86%;
+  }
+}
+
+/* ── Reduced Motion Preference ────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .gallery-card,
+  .gallery-card__img,
+  .gallery-card__frame::after {
+    transition: none !important;
+  }
+
+  .gallery-card:hover {
+    transform: none !important;
+  }
+
+  .gallery-card:hover .gallery-card__img {
+    transform: none !important;
+  }
+}

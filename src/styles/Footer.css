@@ -1,0 +1,55 @@
+/* Footer.css */
+
+.footer {
+  background-color: var(--color-burgundy);
+  color: rgba(255, 255, 255, 0.75);
+  text-align: center;
+  padding-block: var(--space-xl);
+  position: relative;
+  overflow: hidden;
+}
+
+.footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--color-gold-light), transparent);
+}
+
+.footer__ornament {
+  font-size: 1.1rem;
+  color: var(--color-gold-light);
+  opacity: 0.6;
+  margin-bottom: var(--space-sm);
+}
+
+.footer__names {
+  font-family: var(--font-script);
+  font-size: var(--text-3xl);
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.1;
+  margin-bottom: var(--space-xs);
+}
+
+.footer__date {
+  font-family: var(--font-serif);
+  font-size: var(--text-sm);
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: var(--space-md);
+}
+
+.footer__message {
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.35);
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-style: italic;
+}
+

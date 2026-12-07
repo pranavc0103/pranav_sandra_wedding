@@ -1,0 +1,226 @@
+/**
+ * illustrations.css
+ * ─────────────────────────────────────────────────────────────────────────────
+ * Animation keyframes and base styles for all 9 SVG timeline illustrations.
+ * Pranav & Sandra Wedding Website — Our Story Section
+ * ─────────────────────────────────────────────────────────────────────────────
+ */
+
+/* ── Base illustration wrapper ─────────────────────────────────────────────── */
+.illustration-frame {
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #F0E6CE;
+  aspect-ratio: 4 / 3;
+  min-height: 220px;
+}
+
+.illustration-frame svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ── Keyframes ──────────────────────────────────────────────────────────────── */
+
+/* Eye blink */
+@keyframes blink {
+  0%, 90%, 100% { transform: scaleY(1); }
+  95%            { transform: scaleY(0.08); }
+}
+
+/* Hair gentle sway */
+@keyframes hairSway {
+  0%, 100% { transform: rotate(0deg); }
+  50%       { transform: rotate(2deg); }
+}
+
+/* Petal floating down */
+@keyframes floatPetal {
+  0%   { transform: translateY(-10px) rotate(0deg);  opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 0.8; }
+  100% { transform: translateY(80px) rotate(40deg);  opacity: 0; }
+}
+
+/* Gentle float up / bob */
+@keyframes floatUp {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-6px); }
+}
+
+/* Light flicker (wedding/diya) */
+@keyframes flicker {
+  0%, 100% { opacity: 1;    transform: scale(1); }
+  25%       { opacity: 0.8;  transform: scale(0.96); }
+  50%       { opacity: 1;    transform: scale(1.04); }
+  75%       { opacity: 0.85; transform: scale(0.98); }
+}
+
+/* Star twinkle */
+@keyframes twinkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.3; transform: scale(0.6); }
+}
+
+/* Typing cursor blink */
+@keyframes cursor {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* Gentle breathing / chest rise */
+@keyframes breathe {
+  0%, 100% { transform: scaleY(1);    transform-origin: bottom; }
+  50%       { transform: scaleY(1.03); transform-origin: bottom; }
+}
+
+/* Walking bob — torso slight up/down */
+@keyframes walkBob {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-3px); }
+}
+
+/* Heart pulse */
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.18); }
+}
+
+/* Nod (head tilt) */
+@keyframes nod {
+  0%, 100% { transform: rotate(0deg); }
+  25%       { transform: rotate(-4deg); }
+  75%       { transform: rotate(4deg); }
+}
+
+/* Gentle wave */
+@keyframes wave {
+  0%, 100% { transform: rotate(0deg);   transform-origin: bottom; }
+  25%       { transform: rotate(-12deg); transform-origin: bottom; }
+  75%       { transform: rotate(12deg);  transform-origin: bottom; }
+}
+
+/* Fade in */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Slide up */
+@keyframes slideUp {
+  from { transform: translateY(12px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+/* Cloud drift */
+@keyframes drift {
+  0%, 100% { transform: translateX(0); }
+  50%       { transform: translateX(8px); }
+}
+
+/* Screen glow pulse */
+@keyframes screenGlow {
+  0%, 100% { opacity: 0.9; }
+  50%       { opacity: 1; filter: brightness(1.1); }
+}
+
+/* ── SVG animation classes ──────────────────────────────────────────────────── */
+
+.anim-blink {
+  animation: blink 4s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.anim-hair {
+  animation: hairSway 3s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+.anim-petal-1 {
+  animation: floatPetal 4s ease-in-out 0s infinite;
+}
+.anim-petal-2 {
+  animation: floatPetal 4s ease-in-out 1.2s infinite;
+}
+.anim-petal-3 {
+  animation: floatPetal 4s ease-in-out 2.4s infinite;
+}
+.anim-petal-4 {
+  animation: floatPetal 4s ease-in-out 0.6s infinite;
+}
+.anim-petal-5 {
+  animation: floatPetal 4s ease-in-out 3s infinite;
+}
+
+.anim-float {
+  animation: floatUp 3s ease-in-out infinite;
+}
+
+.anim-flicker {
+  animation: flicker 1.5s ease-in-out infinite;
+}
+
+.anim-twinkle-1 { animation: twinkle 2s ease-in-out 0s infinite; }
+.anim-twinkle-2 { animation: twinkle 2s ease-in-out 0.7s infinite; }
+.anim-twinkle-3 { animation: twinkle 2s ease-in-out 1.4s infinite; }
+
+.anim-cursor {
+  animation: cursor 1s step-end infinite;
+}
+
+.anim-breathe {
+  animation: breathe 3s ease-in-out infinite;
+}
+
+.anim-walk {
+  animation: walkBob 0.6s ease-in-out infinite;
+}
+
+.anim-pulse {
+  animation: pulse 1.4s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.anim-nod {
+  animation: nod 2s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.anim-wave {
+  animation: wave 1s ease-in-out infinite;
+}
+
+.anim-drift {
+  animation: drift 5s ease-in-out infinite;
+}
+
+.anim-screen {
+  animation: screenGlow 2.5s ease-in-out infinite;
+}
+
+/* ── Reduced motion — disable all animations ───────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .anim-blink,
+  .anim-hair,
+  .anim-petal-1, .anim-petal-2, .anim-petal-3, .anim-petal-4, .anim-petal-5,
+  .anim-float,
+  .anim-flicker,
+  .anim-twinkle-1, .anim-twinkle-2, .anim-twinkle-3,
+  .anim-cursor,
+  .anim-breathe,
+  .anim-walk,
+  .anim-pulse,
+  .anim-nod,
+  .anim-wave,
+  .anim-drift,
+  .anim-screen {
+    animation: none !important;
+  }
+}
+
