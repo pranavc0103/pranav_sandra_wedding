@@ -114,18 +114,6 @@ export default function PhotoGallery({ images = [] }) {
                     </div>
                   )}
 
-                  {index === 35 && (
-                    <div
-                      className="gallery__breathing-space gallery__breathing-space--quote"
-                      aria-hidden="true"
-                    >
-                      <span className="gallery__breathing-monogram">❦</span>
-                      <span className="gallery__breathing-text">
-                        Forever Begins
-                      </span>
-                    </div>
-                  )}
-
                   {/* Photo Card */}
                   <div
                     role="listitem"
